@@ -113,6 +113,22 @@
             max-width: 500px;
         }
 
+        .movement-image {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            margin-top: 1rem;
+            opacity: 0;
+            filter: grayscale(100%);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        filter 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .movement.active .movement-image {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
         /* Connections */
         .connections {
             margin-top: 1rem;
@@ -361,7 +377,8 @@
                 values: ["Order", "Reason", "Idealism", "Simplicity"],
                 artists: ["Jacques-Louis David", "Antonio Canova", "Jean-Auguste-Dominique Ingres", "Angelica Kauffman"],
                 influencedBy: [],
-                influenced: ["academicism", "greek-revival"]
+                influenced: ["academicism", "greek-revival"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Jacques-Louis_David_-_Oath_of_the_Horatii_-_Google_Art_Project.jpg/800px-Jacques-Louis_David_-_Oath_of_the_Horatii_-_Google_Art_Project.jpg"
             },
             {
                 id: "romanticism",
@@ -372,7 +389,8 @@
                 values: ["Emotion", "Individualism", "Nature", "Imagination"],
                 artists: ["Caspar David Friedrich", "J.M.W. Turner", "Eugène Delacroix", "William Blake"],
                 influencedBy: [],
-                influenced: ["pre-raphaelites", "symbolism", "hudson-river"]
+                influenced: ["pre-raphaelites", "symbolism", "hudson-river"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/540px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
             },
             {
                 id: "hudson-river",
@@ -383,7 +401,8 @@
                 values: ["Nature", "Wilderness", "American Identity", "Sublime"],
                 artists: ["Thomas Cole", "Frederic Edwin Church", "Albert Bierstadt", "Asher Brown Durand"],
                 influencedBy: ["romanticism"],
-                influenced: ["luminism"]
+                influenced: ["luminism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Thomas_Cole_-_The_Oxbow_%28The_Connecticut_River_near_Northampton%29_-_Google_Art_Project.jpg/800px-Thomas_Cole_-_The_Oxbow_%28The_Connecticut_River_near_Northampton%29_-_Google_Art_Project.jpg"
             },
             {
                 id: "realism",
@@ -394,7 +413,8 @@
                 values: ["Truth", "Objectivity", "Social Observation", "Everyday Life"],
                 artists: ["Gustave Courbet", "Jean-François Millet", "Honoré Daumier", "Ilya Repin"],
                 influencedBy: [],
-                influenced: ["impressionism", "naturalism", "social-realism"]
+                influenced: ["impressionism", "naturalism", "social-realism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Gustave_Courbet_-_The_Stone_Breakers_-_WGA05457.jpg/800px-Gustave_Courbet_-_The_Stone_Breakers_-_WGA05457.jpg"
             },
             {
                 id: "pre-raphaelites",
@@ -405,7 +425,8 @@
                 values: ["Detail", "Color", "Nature", "Medieval Inspiration"],
                 artists: ["Dante Gabriel Rossetti", "John Everett Millais", "William Holman Hunt", "Edward Burne-Jones"],
                 influencedBy: ["romanticism"],
-                influenced: ["arts-and-crafts", "symbolism", "art-nouveau"]
+                influenced: ["arts-and-crafts", "symbolism", "art-nouveau"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/800px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg"
             },
             {
                 id: "impressionism",
@@ -416,7 +437,8 @@
                 values: ["Light", "Perception", "Spontaneity", "Modern Life"],
                 artists: ["Claude Monet", "Pierre-Auguste Renoir", "Edgar Degas", "Berthe Morisot", "Camille Pissarro"],
                 influencedBy: ["realism"],
-                influenced: ["post-impressionism", "neo-impressionism", "american-impressionism"]
+                influenced: ["post-impressionism", "neo-impressionism", "american-impressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Claude_Monet_-_Impression%2C_soleil_levant.jpg/800px-Claude_Monet_-_Impression%2C_soleil_levant.jpg"
             },
             {
                 id: "arts-and-crafts",
@@ -427,7 +449,8 @@
                 values: ["Craftsmanship", "Anti-Industrial", "Social Reform", "Simplicity"],
                 artists: ["William Morris", "Charles Robert Ashbee", "Walter Crane", "May Morris"],
                 influencedBy: ["pre-raphaelites"],
-                influenced: ["art-nouveau", "bauhaus", "danish-modern"]
+                influenced: ["art-nouveau", "bauhaus", "danish-modern"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Morris_Strawberry_Thief_1883.jpg/640px-Morris_Strawberry_Thief_1883.jpg"
             },
             {
                 id: "post-impressionism",
@@ -438,7 +461,8 @@
                 values: ["Structure", "Expression", "Symbolism", "Form"],
                 artists: ["Paul Cézanne", "Vincent van Gogh", "Paul Gauguin", "Georges Seurat"],
                 influencedBy: ["impressionism"],
-                influenced: ["fauvism", "cubism", "expressionism"]
+                influenced: ["fauvism", "cubism", "expressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
             },
             {
                 id: "symbolism",
@@ -449,7 +473,8 @@
                 values: ["Mystery", "Dreams", "Spirituality", "Emotion"],
                 artists: ["Gustave Moreau", "Odilon Redon", "Fernand Khnopff", "Gustav Klimt"],
                 influencedBy: ["romanticism", "pre-raphaelites"],
-                influenced: ["art-nouveau", "surrealism", "expressionism"]
+                influenced: ["art-nouveau", "surrealism", "expressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Odilon_Redon_-_The_Cyclops_-_Google_Art_Project.jpg/611px-Odilon_Redon_-_The_Cyclops_-_Google_Art_Project.jpg"
             },
             {
                 id: "art-nouveau",
@@ -460,7 +485,8 @@
                 values: ["Organic Form", "Total Design", "Nature", "Craftsmanship"],
                 artists: ["Alphonse Mucha", "Gustav Klimt", "Antoni Gaudí", "Hector Guimard", "Louis Comfort Tiffany"],
                 influencedBy: ["arts-and-crafts", "symbolism", "pre-raphaelites"],
-                influenced: ["art-deco", "jugendstil", "vienna-secession"]
+                influenced: ["art-deco", "jugendstil", "vienna-secession"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Alfons_Mucha_-_1896_-_Autumn.jpg/440px-Alfons_Mucha_-_1896_-_Autumn.jpg"
             },
             {
                 id: "vienna-secession",
@@ -471,7 +497,8 @@
                 values: ["Total Artwork", "Psychology", "Modernity", "Beauty"],
                 artists: ["Gustav Klimt", "Egon Schiele", "Koloman Moser", "Josef Hoffmann"],
                 influencedBy: ["art-nouveau"],
-                influenced: ["expressionism", "bauhaus"]
+                influenced: ["expressionism", "bauhaus"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/615px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
             },
             {
                 id: "fauvism",
@@ -482,7 +509,8 @@
                 values: ["Color", "Expression", "Spontaneity", "Emotion"],
                 artists: ["Henri Matisse", "André Derain", "Maurice de Vlaminck", "Raoul Dufy"],
                 influencedBy: ["post-impressionism"],
-                influenced: ["expressionism", "abstract-expressionism"]
+                influenced: ["expressionism", "abstract-expressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/Matisse-Woman-with-a-Hat.jpg/460px-Matisse-Woman-with-a-Hat.jpg"
             },
             {
                 id: "expressionism",
@@ -493,7 +521,8 @@
                 values: ["Emotion", "Subjectivity", "Alienation", "Raw Expression"],
                 artists: ["Edvard Munch", "Ernst Ludwig Kirchner", "Egon Schiele", "Wassily Kandinsky"],
                 influencedBy: ["post-impressionism", "symbolism", "fauvism"],
-                influenced: ["abstract-expressionism", "neo-expressionism"]
+                influenced: ["abstract-expressionism", "neo-expressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/520px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg"
             },
             {
                 id: "cubism",
@@ -504,7 +533,8 @@
                 values: ["Multiple Perspectives", "Geometry", "Fragmentation", "Abstraction"],
                 artists: ["Pablo Picasso", "Georges Braque", "Juan Gris", "Fernand Léger"],
                 influencedBy: ["post-impressionism"],
-                influenced: ["futurism", "constructivism", "art-deco", "abstract-art"]
+                influenced: ["futurism", "constructivism", "art-deco", "abstract-art"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/1/1c/Pablo_Picasso%2C_1910%2C_Girl_with_a_Mandolin_%28Fanny_Tellier%29%2C_oil_on_canvas%2C_100.3_x_73.6_cm%2C_Museum_of_Modern_Art_New_York.jpg/460px-Pablo_Picasso%2C_1910%2C_Girl_with_a_Mandolin_%28Fanny_Tellier%29%2C_oil_on_canvas%2C_100.3_x_73.6_cm%2C_Museum_of_Modern_Art_New_York.jpg"
             },
             {
                 id: "futurism",
@@ -515,7 +545,8 @@
                 values: ["Speed", "Technology", "Dynamism", "Modernity"],
                 artists: ["Umberto Boccioni", "Giacomo Balla", "Gino Severini", "Filippo Tommaso Marinetti"],
                 influencedBy: ["cubism"],
-                influenced: ["constructivism", "art-deco", "vorticism"]
+                influenced: ["constructivism", "art-deco", "vorticism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/%27Unique_Forms_of_Continuity_in_Space%27%2C_1913_bronze_by_Umberto_Boccioni.jpg/440px-%27Unique_Forms_of_Continuity_in_Space%27%2C_1913_bronze_by_Umberto_Boccioni.jpg"
             },
             {
                 id: "suprematism",
@@ -526,7 +557,8 @@
                 values: ["Pure Form", "Abstraction", "Spirituality", "Geometry"],
                 artists: ["Kazimir Malevich", "El Lissitzky", "Olga Rozanova"],
                 influencedBy: ["cubism"],
-                influenced: ["constructivism", "de-stijl", "minimalism"]
+                influenced: ["constructivism", "de-stijl", "minimalism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Malevich.black" + "-square.jpg/600px-Malevich.black-square.jpg"
             },
             {
                 id: "dada",
@@ -537,7 +569,8 @@
                 values: ["Anti-Art", "Chance", "Absurdity", "Provocation"],
                 artists: ["Marcel Duchamp", "Hugo Ball", "Hannah Höch", "Man Ray", "Tristan Tzara"],
                 influencedBy: [],
-                influenced: ["surrealism", "pop-art", "fluxus", "conceptual-art"]
+                influenced: ["surrealism", "pop-art", "fluxus", "conceptual-art"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Marcel_Duchamp%2C_1917%2C_Fountain%2C_photograph_by_Alfred_Stieglitz.jpg/440px-Marcel_Duchamp%2C_1917%2C_Fountain%2C_photograph_by_Alfred_Stieglitz.jpg"
             },
             {
                 id: "constructivism",
@@ -548,7 +581,8 @@
                 values: ["Function", "Industry", "Social Purpose", "Geometric Form"],
                 artists: ["Vladimir Tatlin", "Alexander Rodchenko", "El Lissitzky", "Varvara Stepanova"],
                 influencedBy: ["cubism", "futurism", "suprematism"],
-                influenced: ["bauhaus", "international-style", "swiss-design"]
+                influenced: ["bauhaus", "international-style", "swiss-design"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/El_Lissitzky_Beat_the_Whites.jpg/440px-El_Lissitzky_Beat_the_Whites.jpg"
             },
             {
                 id: "de-stijl",
@@ -559,7 +593,8 @@
                 values: ["Purity", "Harmony", "Abstraction", "Universal Order"],
                 artists: ["Piet Mondrian", "Theo van Doesburg", "Gerrit Rietveld"],
                 influencedBy: ["cubism", "suprematism"],
-                influenced: ["bauhaus", "minimalism", "international-style"]
+                influenced: ["bauhaus", "minimalism", "international-style"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/540px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"
             },
             {
                 id: "bauhaus",
@@ -570,7 +605,8 @@
                 values: ["Function", "Unity of Art and Craft", "Simplicity", "Industry"],
                 artists: ["Walter Gropius", "László Moholy-Nagy", "Paul Klee", "Josef Albers", "Marcel Breuer"],
                 influencedBy: ["arts-and-crafts", "constructivism", "de-stijl"],
-                influenced: ["international-style", "swiss-design", "mid-century-modern"]
+                influenced: ["international-style", "swiss-design", "mid-century-modern"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Bauhaus-Dessau_main_building.jpg/800px-Bauhaus-Dessau_main_building.jpg"
             },
             {
                 id: "art-deco",
@@ -581,7 +617,8 @@
                 values: ["Luxury", "Glamour", "Geometry", "Modernity"],
                 artists: ["Tamara de Lempicka", "Erté", "Jean Dupas", "William Van Alen"],
                 influencedBy: ["cubism", "futurism", "art-nouveau"],
-                influenced: ["streamline-moderne", "memphis"]
+                influenced: ["streamline-moderne", "memphis"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Chrysler_Building_spire%2C_Manhattan%2C_by_Carol_Highsmith_%28LOC_highsm.04444%29.jpg/440px-Chrysler_Building_spire%2C_Manhattan%2C_by_Carol_Highsmith_%28LOC_highsm.04444%29.jpg"
             },
             {
                 id: "surrealism",
@@ -592,7 +629,8 @@
                 values: ["Dreams", "Unconscious", "Liberation", "Wonder"],
                 artists: ["Salvador Dalí", "René Magritte", "Max Ernst", "Frida Kahlo", "Joan Miró"],
                 influencedBy: ["dada", "symbolism"],
-                influenced: ["abstract-expressionism", "pop-art", "magic-realism"]
+                influenced: ["abstract-expressionism", "pop-art", "magic-realism"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/d/dd/The_Persistence_of_Memory.jpg/800px-The_Persistence_of_Memory.jpg"
             },
             {
                 id: "international-style",
@@ -603,7 +641,8 @@
                 values: ["Function", "Glass and Steel", "Open Plan", "Minimalism"],
                 artists: ["Ludwig Mies van der Rohe", "Le Corbusier", "Philip Johnson", "Richard Neutra"],
                 influencedBy: ["bauhaus", "constructivism", "de-stijl"],
-                influenced: ["brutalism", "high-tech", "minimalism"]
+                influenced: ["brutalism", "high-tech", "minimalism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Crown_Hall_060514.jpg/800px-Crown_Hall_060514.jpg"
             },
             {
                 id: "abstract-expressionism",
@@ -614,7 +653,8 @@
                 values: ["Spontaneity", "Emotion", "Individual Expression", "Monumentality"],
                 artists: ["Jackson Pollock", "Mark Rothko", "Willem de Kooning", "Franz Kline", "Helen Frankenthaler"],
                 influencedBy: ["surrealism", "expressionism", "fauvism"],
-                influenced: ["color-field", "minimalism", "neo-expressionism"]
+                influenced: ["color-field", "minimalism", "neo-expressionism"],
+                image: "https://upload.wikimedia.org/wikipedia/en/4/4a/No._5%2C_1948.jpg"
             },
             {
                 id: "mid-century-modern",
@@ -625,7 +665,8 @@
                 values: ["Simplicity", "Function", "Integration with Nature", "New Materials"],
                 artists: ["Charles and Ray Eames", "Eero Saarinen", "George Nelson", "Hans Wegner"],
                 influencedBy: ["bauhaus", "international-style"],
-                influenced: ["scandinavian-design", "minimalism", "contemporary-design"]
+                influenced: ["scandinavian-design", "minimalism", "contemporary-design"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Eames_Lounge_Chair_and_Ottoman%2C_1956.jpg/600px-Eames_Lounge_Chair_and_Ottoman%2C_1956.jpg"
             },
             {
                 id: "swiss-design",
@@ -636,7 +677,8 @@
                 values: ["Clarity", "Objectivity", "Grid Systems", "Typography"],
                 artists: ["Josef Müller-Brockmann", "Max Bill", "Armin Hofmann", "Emil Ruder"],
                 influencedBy: ["bauhaus", "constructivism"],
-                influenced: ["minimalism", "corporate-identity", "digital-design"]
+                influenced: ["minimalism", "corporate-identity", "digital-design"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Josef_M%C3%BCller-Brockmann_-_Musica_Viva.jpg/440px-Josef_M%C3%BCller-Brockmann_-_Musica_Viva.jpg"
             },
             {
                 id: "pop-art",
@@ -647,7 +689,8 @@
                 values: ["Popular Culture", "Irony", "Mass Production", "Accessibility"],
                 artists: ["Andy Warhol", "Roy Lichtenstein", "Richard Hamilton", "Claes Oldenburg", "Jasper Johns"],
                 influencedBy: ["dada", "surrealism"],
-                influenced: ["neo-pop", "postmodernism", "street-art"]
+                influenced: ["neo-pop", "postmodernism", "street-art"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Roy_Lichtenstein_Drowning_Girl.jpg/440px-Roy_Lichtenstein_Drowning_Girl.jpg"
             },
             {
                 id: "minimalism",
@@ -658,7 +701,8 @@
                 values: ["Reduction", "Geometry", "Industrial Materials", "Objectivity"],
                 artists: ["Donald Judd", "Dan Flavin", "Frank Stella", "Sol LeWitt", "Agnes Martin"],
                 influencedBy: ["abstract-expressionism", "de-stijl", "suprematism"],
-                influenced: ["conceptual-art", "light-and-space", "contemporary-design"]
+                influenced: ["conceptual-art", "light-and-space", "contemporary-design"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/Dan_Flavin._Untitled_%28in_honor_of_Harold_Joachim%29_3%2C_1977.jpg/440px-Dan_Flavin._Untitled_%28in_honor_of_Harold_Joachim%29_3%2C_1977.jpg"
             },
             {
                 id: "conceptual-art",
@@ -669,7 +713,8 @@
                 values: ["Ideas", "Dematerialization", "Language", "Critique"],
                 artists: ["Sol LeWitt", "Joseph Kosuth", "Yoko Ono", "Lawrence Weiner", "Marina Abramović"],
                 influencedBy: ["dada", "minimalism"],
-                influenced: ["installation-art", "performance-art", "digital-art"]
+                influenced: ["installation-art", "performance-art", "digital-art"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Joseph_Kosuth%27s_%27One_and_Three_Chairs%27.jpg/800px-Joseph_Kosuth%27s_%27One_and_Three_Chairs%27.jpg"
             },
             {
                 id: "brutalism",
@@ -680,7 +725,8 @@
                 values: ["Raw Materials", "Monumentality", "Social Purpose", "Honesty"],
                 artists: ["Le Corbusier", "Alison and Peter Smithson", "Tadao Ando", "Paul Rudolph"],
                 influencedBy: ["international-style"],
-                influenced: ["deconstructivism", "neo-brutalism"]
+                influenced: ["deconstructivism", "neo-brutalism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Unit%C3%A9_d%27Habitation_de_Marseille_%28_Le_Corbusier_%29.jpg/800px-Unit%C3%A9_d%27Habitation_de_Marseille_%28_Le_Corbusier_%29.jpg"
             },
             {
                 id: "postmodernism",
@@ -691,7 +737,8 @@
                 values: ["Pluralism", "Irony", "Historical Reference", "Eclecticism"],
                 artists: ["Robert Venturi", "Michael Graves", "Cindy Sherman", "Jeff Koons", "Barbara Kruger"],
                 influencedBy: ["pop-art"],
-                influenced: ["deconstructivism", "memphis", "contemporary-art"]
+                influenced: ["deconstructivism", "memphis", "contemporary-art"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/AT%26T_Building_%28Manhattan%2C_New_York%29.jpg/440px-AT%26T_Building_%28Manhattan%2C_New_York%29.jpg"
             },
             {
                 id: "memphis",
@@ -702,7 +749,8 @@
                 values: ["Color", "Pattern", "Playfulness", "Anti-Function"],
                 artists: ["Ettore Sottsass", "Michele De Lucchi", "Nathalie Du Pasquier", "Matteo Thun"],
                 influencedBy: ["pop-art", "art-deco", "postmodernism"],
-                influenced: ["90s-design", "maximalism"]
+                influenced: ["90s-design", "maximalism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Carlton_by_Ettore_Sottsass.jpg/440px-Carlton_by_Ettore_Sottsass.jpg"
             },
             {
                 id: "neo-expressionism",
@@ -713,7 +761,8 @@
                 values: ["Figuration", "Emotion", "Painting", "Intensity"],
                 artists: ["Jean-Michel Basquiat", "Georg Baselitz", "Julian Schnabel", "Anselm Kiefer"],
                 influencedBy: ["expressionism", "abstract-expressionism"],
-                influenced: ["street-art", "contemporary-painting"]
+                influenced: ["street-art", "contemporary-painting"],
+                image: "https://upload.wikimedia.org/wikipedia/en/5/51/Untitled_acrylic_and_mixed_media_on_canvas_by_Jean-Michel_Basquiat%2C_1984.jpg"
             },
             {
                 id: "deconstructivism",
@@ -724,7 +773,8 @@
                 values: ["Fragmentation", "Complexity", "Unpredictability", "Challenging Conventions"],
                 artists: ["Frank Gehry", "Zaha Hadid", "Daniel Libeskind", "Rem Koolhaas", "Peter Eisenman"],
                 influencedBy: ["postmodernism", "constructivism"],
-                influenced: ["parametricism"]
+                influenced: ["parametricism"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Image-Guggenheim-bilbao-jan05.jpg/800px-Image-Guggenheim-bilbao-jan05.jpg"
             },
             {
                 id: "grunge",
@@ -735,7 +785,8 @@
                 values: ["Rawness", "Anti-Corporate", "DIY", "Imperfection"],
                 artists: ["David Carson", "Neville Brody", "Designers Republic", "Art Chantry"],
                 influencedBy: ["punk"],
-                influenced: ["y2k-aesthetic", "glitch-art"]
+                influenced: ["y2k-aesthetic", "glitch-art"],
+                image: "https://upload.wikimedia.org/wikipedia/en/thumb/3/39/RayGun_Magazine.jpg/440px-RayGun_Magazine.jpg"
             },
             {
                 id: "flat-design",
@@ -746,7 +797,8 @@
                 values: ["Simplicity", "Clarity", "Color", "Function"],
                 artists: ["Apple Design Team", "Google Material Design", "Microsoft Metro"],
                 influencedBy: ["swiss-design", "minimalism", "bauhaus"],
-                influenced: ["neo-brutalist-web"]
+                influenced: ["neo-brutalist-web"],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Windows_logo_-_2012_%28dark_blue%29.svg/600px-Windows_logo_-_2012_%28dark_blue%29.svg.png"
             }
         ];
 
@@ -767,6 +819,7 @@
                     <div class="movement-dot"></div>
                     <div class="movement-name">${m.name}</div>
                     <div class="movement-desc">${m.description}</div>
+                    ${m.image ? `<img class="movement-image" src="${m.image}" alt="${m.name}" loading="lazy">` : ''}
                     <div class="connections">
                         ${m.influencedBy.length ? `
                             <div class="connection-label">Influenced By</div>
