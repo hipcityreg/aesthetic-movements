@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Movements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px 100px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 200px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #222;
+        }
+
+        /* Year marker */
+        .year-marker {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            font-size: 4rem;
+            font-weight: 200;
+            color: #333;
+            z-index: 100;
+            pointer-events: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Movement nodes */
+        .movement {
+            position: relative;
+            padding: 30px 0 30px 260px;
+            opacity: 0.3;
+            cursor: pointer;
+            will-change: opacity;
+            transform: translateZ(0);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .movement.active {
+            opacity: 1;
+        }
+
+        .movement-year {
+            position: absolute;
+            left: 0;
+            top: 30px;
+            width: 180px;
+            text-align: right;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .movement-dot {
+            position: absolute;
+            left: 195px;
+            top: 36px;
+            width: 11px;
+            height: 11px;
+            background: #000;
+            border: 1.5px solid #444;
+            border-radius: 50%;
+            will-change: transform, background, border-color;
+            transform: translateZ(0) scale(1);
+            transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        background 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        border-color 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .movement.active .movement-dot {
+            background: #fff;
+            border-color: #fff;
+            transform: translateZ(0) scale(1.3);
+        }
+
+        .movement-name {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .movement-desc {
+            font-size: 0.9rem;
+            color: #888;
+            max-width: 500px;
+        }
+
+        /* Connections */
+        .connections {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .movement.active .connections {
+            display: block;
+        }
+
+        .connection-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .connection-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .connection-tag {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid #333;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .connection-tag:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* Artists section */
+        .artists {
+            margin-top: 1rem;
+        }
+
+        .artist-list {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Detail Panel */
+        #panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100vh;
+            background: #000;
+            border-left: 1px solid #222;
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+            z-index: 200;
+        }
+
+        #panel.open {
+            transform: translateX(0);
+        }
+
+        #panel-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: 1px solid #333;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #panel-close:hover {
+            border-color: #fff;
+        }
+
+        #panel h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            padding-right: 40px;
+        }
+
+        #panel-period {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        #panel-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .panel-section {
+            margin-bottom: 2rem;
+        }
+
+        .panel-section h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #555;
+            margin-bottom: 0.75rem;
+        }
+
+        .panel-section ul {
+            list-style: none;
+        }
+
+        .panel-section li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #111;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .panel-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .value-tag {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid #333;
+            color: #888;
+        }
+
+        /* Connection lines SVG */
+        #connections-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            fill: none;
+            stroke: #222;
+            stroke-width: 1px;
+            opacity: 0.5;
+            transition: stroke 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        stroke-width 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .connection-line.highlighted {
+            stroke: #666;
+            stroke-width: 1.5px;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                padding: 60px 20px 100px;
+            }
+
+            .timeline-line {
+                left: 30px;
+            }
+
+            .movement {
+                padding-left: 60px;
+            }
+
+            .movement-year {
+                position: relative;
+                width: auto;
+                text-align: left;
+                margin-bottom: 0.25rem;
+            }
+
+            .movement-dot {
+                left: 25px;
+            }
+
+            .year-marker {
+                font-size: 2rem;
+            }
+
+            #panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="year-marker" id="yearMarker">1850</div>
+
+    <svg id="connections-svg"></svg>
+
+    <div class="timeline">
+        <div class="timeline-line"></div>
+        <div id="movements"></div>
+    </div>
+
+    <div id="panel">
+        <button id="panel-close">&times;</button>
+        <h2 id="panel-title"></h2>
+        <div id="panel-period"></div>
+        <p id="panel-description"></p>
+        <div class="panel-section" id="section-values">
+            <h3>Core Values</h3>
+            <div class="panel-values" id="panel-values"></div>
+        </div>
+        <div class="panel-section" id="section-artists">
+            <h3>Key Figures</h3>
+            <ul id="panel-artists"></ul>
+        </div>
+        <div class="panel-section" id="section-influenced">
+            <h3>Led To</h3>
+            <ul id="panel-influenced"></ul>
+        </div>
+        <div class="panel-section" id="section-influencedBy">
+            <h3>Influenced By</h3>
+            <ul id="panel-influencedBy"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Curated dataset of major aesthetic movements
+        const movements = [
+            {
+                id: "neoclassicism",
+                name: "Neoclassicism",
+                year: 1760,
+                endYear: 1850,
+                description: "Revival of classical Greek and Roman aesthetics emphasizing order, symmetry, and idealized forms. A reaction against the perceived excesses of Baroque and Rococo.",
+                values: ["Order", "Reason", "Idealism", "Simplicity"],
+                artists: ["Jacques-Louis David", "Antonio Canova", "Jean-Auguste-Dominique Ingres", "Angelica Kauffman"],
+                influencedBy: [],
+                influenced: ["academicism", "greek-revival"]
+            },
+            {
+                id: "romanticism",
+                name: "Romanticism",
+                year: 1780,
+                endYear: 1850,
+                description: "Emphasized emotion, individualism, and the sublime power of nature. A reaction against industrialization and scientific rationalization of nature.",
+                values: ["Emotion", "Individualism", "Nature", "Imagination"],
+                artists: ["Caspar David Friedrich", "J.M.W. Turner", "Eugène Delacroix", "William Blake"],
+                influencedBy: [],
+                influenced: ["pre-raphaelites", "symbolism", "hudson-river"]
+            },
+            {
+                id: "hudson-river",
+                name: "Hudson River School",
+                year: 1825,
+                endYear: 1875,
+                description: "American art movement embodying Romantic ideals through detailed, realistic landscapes of the American wilderness.",
+                values: ["Nature", "Wilderness", "American Identity", "Sublime"],
+                artists: ["Thomas Cole", "Frederic Edwin Church", "Albert Bierstadt", "Asher Brown Durand"],
+                influencedBy: ["romanticism"],
+                influenced: ["luminism"]
+            },
+            {
+                id: "realism",
+                name: "Realism",
+                year: 1840,
+                endYear: 1880,
+                description: "Depicted everyday subjects and ordinary people truthfully, without idealization. Rejected Romantic emotionalism for objective observation.",
+                values: ["Truth", "Objectivity", "Social Observation", "Everyday Life"],
+                artists: ["Gustave Courbet", "Jean-François Millet", "Honoré Daumier", "Ilya Repin"],
+                influencedBy: [],
+                influenced: ["impressionism", "naturalism", "social-realism"]
+            },
+            {
+                id: "pre-raphaelites",
+                name: "Pre-Raphaelites",
+                year: 1848,
+                endYear: 1854,
+                description: "British painters rejecting academic conventions, seeking to return to the abundant detail and intense colors of art before Raphael.",
+                values: ["Detail", "Color", "Nature", "Medieval Inspiration"],
+                artists: ["Dante Gabriel Rossetti", "John Everett Millais", "William Holman Hunt", "Edward Burne-Jones"],
+                influencedBy: ["romanticism"],
+                influenced: ["arts-and-crafts", "symbolism", "art-nouveau"]
+            },
+            {
+                id: "impressionism",
+                name: "Impressionism",
+                year: 1867,
+                endYear: 1886,
+                description: "Captured the sensory effect of a scene—the impression objects made on the eye—through visible brushstrokes and emphasis on light.",
+                values: ["Light", "Perception", "Spontaneity", "Modern Life"],
+                artists: ["Claude Monet", "Pierre-Auguste Renoir", "Edgar Degas", "Berthe Morisot", "Camille Pissarro"],
+                influencedBy: ["realism"],
+                influenced: ["post-impressionism", "neo-impressionism", "american-impressionism"]
+            },
+            {
+                id: "arts-and-crafts",
+                name: "Arts and Crafts",
+                year: 1880,
+                endYear: 1920,
+                description: "British movement championing traditional craftsmanship against industrial mass production. Advocated for the unity of art and craft.",
+                values: ["Craftsmanship", "Anti-Industrial", "Social Reform", "Simplicity"],
+                artists: ["William Morris", "Charles Robert Ashbee", "Walter Crane", "May Morris"],
+                influencedBy: ["pre-raphaelites"],
+                influenced: ["art-nouveau", "bauhaus", "danish-modern"]
+            },
+            {
+                id: "post-impressionism",
+                name: "Post-Impressionism",
+                year: 1886,
+                endYear: 1905,
+                description: "Extended Impressionism while rejecting its limitations, emphasizing geometric forms, symbolic content, and unnatural color.",
+                values: ["Structure", "Expression", "Symbolism", "Form"],
+                artists: ["Paul Cézanne", "Vincent van Gogh", "Paul Gauguin", "Georges Seurat"],
+                influencedBy: ["impressionism"],
+                influenced: ["fauvism", "cubism", "expressionism"]
+            },
+            {
+                id: "symbolism",
+                name: "Symbolism",
+                year: 1886,
+                endYear: 1910,
+                description: "Rejected realism and naturalism in favor of spirituality, imagination, and dreams. Used symbolic imagery to express mystical ideas.",
+                values: ["Mystery", "Dreams", "Spirituality", "Emotion"],
+                artists: ["Gustave Moreau", "Odilon Redon", "Fernand Khnopff", "Gustav Klimt"],
+                influencedBy: ["romanticism", "pre-raphaelites"],
+                influenced: ["art-nouveau", "surrealism", "expressionism"]
+            },
+            {
+                id: "art-nouveau",
+                name: "Art Nouveau",
+                year: 1890,
+                endYear: 1910,
+                description: "International style characterized by organic, flowing lines inspired by natural forms. Applied to architecture, interiors, jewelry, and graphic design.",
+                values: ["Organic Form", "Total Design", "Nature", "Craftsmanship"],
+                artists: ["Alphonse Mucha", "Gustav Klimt", "Antoni Gaudí", "Hector Guimard", "Louis Comfort Tiffany"],
+                influencedBy: ["arts-and-crafts", "symbolism", "pre-raphaelites"],
+                influenced: ["art-deco", "jugendstil", "vienna-secession"]
+            },
+            {
+                id: "vienna-secession",
+                name: "Vienna Secession",
+                year: 1897,
+                endYear: 1905,
+                description: "Austrian artists breaking from conservative academic art, embracing Art Nouveau and exploring psychological themes.",
+                values: ["Total Artwork", "Psychology", "Modernity", "Beauty"],
+                artists: ["Gustav Klimt", "Egon Schiele", "Koloman Moser", "Josef Hoffmann"],
+                influencedBy: ["art-nouveau"],
+                influenced: ["expressionism", "bauhaus"]
+            },
+            {
+                id: "fauvism",
+                name: "Fauvism",
+                year: 1904,
+                endYear: 1908,
+                description: "French movement using wild, non-naturalistic color and bold brushwork. Named 'les fauves' (wild beasts) by critics.",
+                values: ["Color", "Expression", "Spontaneity", "Emotion"],
+                artists: ["Henri Matisse", "André Derain", "Maurice de Vlaminck", "Raoul Dufy"],
+                influencedBy: ["post-impressionism"],
+                influenced: ["expressionism", "abstract-expressionism"]
+            },
+            {
+                id: "expressionism",
+                name: "Expressionism",
+                year: 1905,
+                endYear: 1920,
+                description: "Presented the world from a subjective perspective, distorting reality for emotional effect. Expressed anxiety and alienation of modern life.",
+                values: ["Emotion", "Subjectivity", "Alienation", "Raw Expression"],
+                artists: ["Edvard Munch", "Ernst Ludwig Kirchner", "Egon Schiele", "Wassily Kandinsky"],
+                influencedBy: ["post-impressionism", "symbolism", "fauvism"],
+                influenced: ["abstract-expressionism", "neo-expressionism"]
+            },
+            {
+                id: "cubism",
+                name: "Cubism",
+                year: 1907,
+                endYear: 1922,
+                description: "Revolutionary approach fragmenting objects into geometric forms showing multiple viewpoints simultaneously. Transformed Western art.",
+                values: ["Multiple Perspectives", "Geometry", "Fragmentation", "Abstraction"],
+                artists: ["Pablo Picasso", "Georges Braque", "Juan Gris", "Fernand Léger"],
+                influencedBy: ["post-impressionism"],
+                influenced: ["futurism", "constructivism", "art-deco", "abstract-art"]
+            },
+            {
+                id: "futurism",
+                name: "Futurism",
+                year: 1909,
+                endYear: 1944,
+                description: "Italian movement glorifying speed, technology, youth, and modernity. Embraced the machine age and rejected the past.",
+                values: ["Speed", "Technology", "Dynamism", "Modernity"],
+                artists: ["Umberto Boccioni", "Giacomo Balla", "Gino Severini", "Filippo Tommaso Marinetti"],
+                influencedBy: ["cubism"],
+                influenced: ["constructivism", "art-deco", "vorticism"]
+            },
+            {
+                id: "suprematism",
+                name: "Suprematism",
+                year: 1913,
+                endYear: 1935,
+                description: "Russian abstract art movement focused on basic geometric forms and limited color ranges. Sought pure artistic feeling.",
+                values: ["Pure Form", "Abstraction", "Spirituality", "Geometry"],
+                artists: ["Kazimir Malevich", "El Lissitzky", "Olga Rozanova"],
+                influencedBy: ["cubism"],
+                influenced: ["constructivism", "de-stijl", "minimalism"]
+            },
+            {
+                id: "dada",
+                name: "Dada",
+                year: 1916,
+                endYear: 1924,
+                description: "Anti-art movement born from disgust with World War I. Embraced chaos, irrationality, and rejected bourgeois values and logic.",
+                values: ["Anti-Art", "Chance", "Absurdity", "Provocation"],
+                artists: ["Marcel Duchamp", "Hugo Ball", "Hannah Höch", "Man Ray", "Tristan Tzara"],
+                influencedBy: [],
+                influenced: ["surrealism", "pop-art", "fluxus", "conceptual-art"]
+            },
+            {
+                id: "constructivism",
+                name: "Constructivism",
+                year: 1917,
+                endYear: 1935,
+                description: "Russian movement that rejected autonomous art for practical purposes. Art should serve social goals through design and architecture.",
+                values: ["Function", "Industry", "Social Purpose", "Geometric Form"],
+                artists: ["Vladimir Tatlin", "Alexander Rodchenko", "El Lissitzky", "Varvara Stepanova"],
+                influencedBy: ["cubism", "futurism", "suprematism"],
+                influenced: ["bauhaus", "international-style", "swiss-design"]
+            },
+            {
+                id: "de-stijl",
+                name: "De Stijl",
+                year: 1917,
+                endYear: 1931,
+                description: "Dutch movement reducing art to essentials: straight lines, right angles, and primary colors. Sought universal visual language.",
+                values: ["Purity", "Harmony", "Abstraction", "Universal Order"],
+                artists: ["Piet Mondrian", "Theo van Doesburg", "Gerrit Rietveld"],
+                influencedBy: ["cubism", "suprematism"],
+                influenced: ["bauhaus", "minimalism", "international-style"]
+            },
+            {
+                id: "bauhaus",
+                name: "Bauhaus",
+                year: 1919,
+                endYear: 1933,
+                description: "German school unifying crafts and fine arts. 'Form follows function' became guiding principle. Revolutionized design education.",
+                values: ["Function", "Unity of Art and Craft", "Simplicity", "Industry"],
+                artists: ["Walter Gropius", "László Moholy-Nagy", "Paul Klee", "Josef Albers", "Marcel Breuer"],
+                influencedBy: ["arts-and-crafts", "constructivism", "de-stijl"],
+                influenced: ["international-style", "swiss-design", "mid-century-modern"]
+            },
+            {
+                id: "art-deco",
+                name: "Art Deco",
+                year: 1920,
+                endYear: 1940,
+                description: "Luxurious visual style combining modernist forms with fine craftsmanship and rich materials. Glamorous, symmetrical, bold geometric.",
+                values: ["Luxury", "Glamour", "Geometry", "Modernity"],
+                artists: ["Tamara de Lempicka", "Erté", "Jean Dupas", "William Van Alen"],
+                influencedBy: ["cubism", "futurism", "art-nouveau"],
+                influenced: ["streamline-moderne", "memphis"]
+            },
+            {
+                id: "surrealism",
+                name: "Surrealism",
+                year: 1924,
+                endYear: 1966,
+                description: "Sought to release creative potential of the unconscious mind through dreamlike imagery, unexpected juxtapositions, and automatism.",
+                values: ["Dreams", "Unconscious", "Liberation", "Wonder"],
+                artists: ["Salvador Dalí", "René Magritte", "Max Ernst", "Frida Kahlo", "Joan Miró"],
+                influencedBy: ["dada", "symbolism"],
+                influenced: ["abstract-expressionism", "pop-art", "magic-realism"]
+            },
+            {
+                id: "international-style",
+                name: "International Style",
+                year: 1932,
+                endYear: 1972,
+                description: "Architectural style emphasizing volume over mass, regularity over symmetry, and rejection of applied decoration.",
+                values: ["Function", "Glass and Steel", "Open Plan", "Minimalism"],
+                artists: ["Ludwig Mies van der Rohe", "Le Corbusier", "Philip Johnson", "Richard Neutra"],
+                influencedBy: ["bauhaus", "constructivism", "de-stijl"],
+                influenced: ["brutalism", "high-tech", "minimalism"]
+            },
+            {
+                id: "abstract-expressionism",
+                name: "Abstract Expressionism",
+                year: 1943,
+                endYear: 1965,
+                description: "American movement emphasizing spontaneous, automatic, or subconscious creation. First major American avant-garde movement.",
+                values: ["Spontaneity", "Emotion", "Individual Expression", "Monumentality"],
+                artists: ["Jackson Pollock", "Mark Rothko", "Willem de Kooning", "Franz Kline", "Helen Frankenthaler"],
+                influencedBy: ["surrealism", "expressionism", "fauvism"],
+                influenced: ["color-field", "minimalism", "neo-expressionism"]
+            },
+            {
+                id: "mid-century-modern",
+                name: "Mid-Century Modern",
+                year: 1945,
+                endYear: 1970,
+                description: "Design movement characterized by clean lines, organic curves, and emphasis on function. Defined post-war American taste.",
+                values: ["Simplicity", "Function", "Integration with Nature", "New Materials"],
+                artists: ["Charles and Ray Eames", "Eero Saarinen", "George Nelson", "Hans Wegner"],
+                influencedBy: ["bauhaus", "international-style"],
+                influenced: ["scandinavian-design", "minimalism", "contemporary-design"]
+            },
+            {
+                id: "swiss-design",
+                name: "Swiss Design",
+                year: 1950,
+                endYear: 1970,
+                description: "Graphic design style emphasizing cleanliness, readability, and objectivity. Grid systems, sans-serif typography, and asymmetric layouts.",
+                values: ["Clarity", "Objectivity", "Grid Systems", "Typography"],
+                artists: ["Josef Müller-Brockmann", "Max Bill", "Armin Hofmann", "Emil Ruder"],
+                influencedBy: ["bauhaus", "constructivism"],
+                influenced: ["minimalism", "corporate-identity", "digital-design"]
+            },
+            {
+                id: "pop-art",
+                name: "Pop Art",
+                year: 1956,
+                endYear: 1970,
+                description: "Challenged fine art traditions by including imagery from popular and mass culture—advertising, comics, mundane objects.",
+                values: ["Popular Culture", "Irony", "Mass Production", "Accessibility"],
+                artists: ["Andy Warhol", "Roy Lichtenstein", "Richard Hamilton", "Claes Oldenburg", "Jasper Johns"],
+                influencedBy: ["dada", "surrealism"],
+                influenced: ["neo-pop", "postmodernism", "street-art"]
+            },
+            {
+                id: "minimalism",
+                name: "Minimalism",
+                year: 1960,
+                endYear: 1975,
+                description: "Stripped art down to fundamental features. Geometric forms, industrial materials, and impersonal fabrication challenged traditional art.",
+                values: ["Reduction", "Geometry", "Industrial Materials", "Objectivity"],
+                artists: ["Donald Judd", "Dan Flavin", "Frank Stella", "Sol LeWitt", "Agnes Martin"],
+                influencedBy: ["abstract-expressionism", "de-stijl", "suprematism"],
+                influenced: ["conceptual-art", "light-and-space", "contemporary-design"]
+            },
+            {
+                id: "conceptual-art",
+                name: "Conceptual Art",
+                year: 1965,
+                endYear: 1980,
+                description: "Idea or concept is the most important aspect—the execution is secondary. Questioned the nature and definition of art itself.",
+                values: ["Ideas", "Dematerialization", "Language", "Critique"],
+                artists: ["Sol LeWitt", "Joseph Kosuth", "Yoko Ono", "Lawrence Weiner", "Marina Abramović"],
+                influencedBy: ["dada", "minimalism"],
+                influenced: ["installation-art", "performance-art", "digital-art"]
+            },
+            {
+                id: "brutalism",
+                name: "Brutalism",
+                year: 1950,
+                endYear: 1980,
+                description: "Architectural style featuring raw concrete, massive forms, and bold geometric shapes. Often associated with utopian social ideals.",
+                values: ["Raw Materials", "Monumentality", "Social Purpose", "Honesty"],
+                artists: ["Le Corbusier", "Alison and Peter Smithson", "Tadao Ando", "Paul Rudolph"],
+                influencedBy: ["international-style"],
+                influenced: ["deconstructivism", "neo-brutalism"]
+            },
+            {
+                id: "postmodernism",
+                name: "Postmodernism",
+                year: 1970,
+                endYear: 1995,
+                description: "Rejected modernist purity for eclecticism, irony, and historical references. Questioned grand narratives and embraced pluralism.",
+                values: ["Pluralism", "Irony", "Historical Reference", "Eclecticism"],
+                artists: ["Robert Venturi", "Michael Graves", "Cindy Sherman", "Jeff Koons", "Barbara Kruger"],
+                influencedBy: ["pop-art"],
+                influenced: ["deconstructivism", "memphis", "contemporary-art"]
+            },
+            {
+                id: "memphis",
+                name: "Memphis Group",
+                year: 1981,
+                endYear: 1987,
+                description: "Italian design collective challenging functionalist modernism with bright colors, bold patterns, and playful asymmetry.",
+                values: ["Color", "Pattern", "Playfulness", "Anti-Function"],
+                artists: ["Ettore Sottsass", "Michele De Lucchi", "Nathalie Du Pasquier", "Matteo Thun"],
+                influencedBy: ["pop-art", "art-deco", "postmodernism"],
+                influenced: ["90s-design", "maximalism"]
+            },
+            {
+                id: "neo-expressionism",
+                name: "Neo-Expressionism",
+                year: 1978,
+                endYear: 1990,
+                description: "Return to expressive, figurative painting after dominance of Minimalism and Conceptual art. Raw, emotional, often large-scale.",
+                values: ["Figuration", "Emotion", "Painting", "Intensity"],
+                artists: ["Jean-Michel Basquiat", "Georg Baselitz", "Julian Schnabel", "Anselm Kiefer"],
+                influencedBy: ["expressionism", "abstract-expressionism"],
+                influenced: ["street-art", "contemporary-painting"]
+            },
+            {
+                id: "deconstructivism",
+                name: "Deconstructivism",
+                year: 1988,
+                endYear: null,
+                description: "Architecture challenging conventional forms through fragmentation, distortion, and unpredictability. Buildings appear unstable.",
+                values: ["Fragmentation", "Complexity", "Unpredictability", "Challenging Conventions"],
+                artists: ["Frank Gehry", "Zaha Hadid", "Daniel Libeskind", "Rem Koolhaas", "Peter Eisenman"],
+                influencedBy: ["postmodernism", "constructivism"],
+                influenced: ["parametricism"]
+            },
+            {
+                id: "grunge",
+                name: "Grunge Typography",
+                year: 1990,
+                endYear: 2000,
+                description: "Raw, distressed aesthetic rejecting clean corporate design. Deliberately imperfect type, layered textures, photocopied look.",
+                values: ["Rawness", "Anti-Corporate", "DIY", "Imperfection"],
+                artists: ["David Carson", "Neville Brody", "Designers Republic", "Art Chantry"],
+                influencedBy: ["punk"],
+                influenced: ["y2k-aesthetic", "glitch-art"]
+            },
+            {
+                id: "flat-design",
+                name: "Flat Design",
+                year: 2012,
+                endYear: null,
+                description: "Digital aesthetic removing 3D effects like gradients, shadows, and textures for clean, minimalist two-dimensional elements.",
+                values: ["Simplicity", "Clarity", "Color", "Function"],
+                artists: ["Apple Design Team", "Google Material Design", "Microsoft Metro"],
+                influencedBy: ["swiss-design", "minimalism", "bauhaus"],
+                influenced: ["neo-brutalist-web"]
+            }
+        ];
+
+        // Render movements
+        function render() {
+            const container = document.getElementById('movements');
+
+            movements.sort((a, b) => a.year - b.year).forEach(m => {
+                const el = document.createElement('div');
+                el.className = 'movement';
+                el.dataset.year = m.year;
+                el.dataset.id = m.id;
+
+                const period = m.endYear ? `${m.year}–${m.endYear}` : `${m.year}–present`;
+
+                el.innerHTML = `
+                    <div class="movement-year">${period}</div>
+                    <div class="movement-dot"></div>
+                    <div class="movement-name">${m.name}</div>
+                    <div class="movement-desc">${m.description}</div>
+                    <div class="connections">
+                        ${m.influencedBy.length ? `
+                            <div class="connection-label">Influenced By</div>
+                            <div class="connection-list">
+                                ${m.influencedBy.map(id => {
+                                    const source = movements.find(x => x.id === id);
+                                    return source ? `<span class="connection-tag" data-target="${id}">${source.name}</span>` : '';
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                        ${m.influenced.length ? `
+                            <div class="connection-label">Led To</div>
+                            <div class="connection-list">
+                                ${m.influenced.map(id => {
+                                    const target = movements.find(x => x.id === id);
+                                    return target ? `<span class="connection-tag" data-target="${id}">${target.name}</span>` : '';
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="artists">
+                            <div class="connection-label">Key Figures</div>
+                            <div class="artist-list">${m.artists.join(', ')}</div>
+                        </div>
+                    </div>
+                `;
+
+                el.addEventListener('click', () => showPanel(m));
+                container.appendChild(el);
+            });
+
+            // Connection tag clicks
+            document.querySelectorAll('.connection-tag').forEach(tag => {
+                tag.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const targetId = tag.dataset.target;
+                    const targetEl = document.querySelector(`[data-id="${targetId}"]`);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+        }
+
+        // Update active state on scroll
+        let lastYear = null;
+        function updateActiveMovement() {
+            const movementEls = document.querySelectorAll('.movement');
+            const viewportCenter = window.innerHeight / 2;
+            const viewportTop = window.innerHeight * 0.3;
+            const viewportBottom = window.innerHeight * 0.7;
+
+            let closestMovement = null;
+            let closestDistance = Infinity;
+
+            // Batch read all positions first
+            const positions = [];
+            movementEls.forEach(m => {
+                const rect = m.getBoundingClientRect();
+                positions.push({
+                    el: m,
+                    rect,
+                    center: rect.top + rect.height / 2,
+                    inView: rect.top < viewportBottom && rect.bottom > viewportTop
+                });
+            });
+
+            // Find closest and batch write classes
+            positions.forEach(({ el, center, inView }) => {
+                const distance = Math.abs(center - viewportCenter);
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestMovement = el;
+                }
+
+                if (inView !== el.classList.contains('active')) {
+                    el.classList.toggle('active', inView);
+                }
+            });
+
+            // Update year marker only if changed
+            if (closestMovement) {
+                const year = closestMovement.dataset.year;
+                if (year !== lastYear) {
+                    lastYear = year;
+                    document.getElementById('yearMarker').textContent = year;
+                }
+            }
+        }
+
+        // Show detail panel
+        function showPanel(m) {
+            const panel = document.getElementById('panel');
+
+            document.getElementById('panel-title').textContent = m.name;
+            document.getElementById('panel-period').textContent =
+                m.endYear ? `${m.year}–${m.endYear}` : `${m.year}–present`;
+            document.getElementById('panel-description').textContent = m.description;
+
+            document.getElementById('panel-values').innerHTML =
+                m.values.map(v => `<span class="value-tag">${v}</span>`).join('');
+
+            document.getElementById('panel-artists').innerHTML =
+                m.artists.map(a => `<li>${a}</li>`).join('');
+
+            const influencedList = document.getElementById('panel-influenced');
+            if (m.influenced.length) {
+                document.getElementById('section-influenced').style.display = 'block';
+                influencedList.innerHTML = m.influenced.map(id => {
+                    const target = movements.find(x => x.id === id);
+                    return target ? `<li>${target.name}</li>` : '';
+                }).join('');
+            } else {
+                document.getElementById('section-influenced').style.display = 'none';
+            }
+
+            const influencedByList = document.getElementById('panel-influencedBy');
+            if (m.influencedBy.length) {
+                document.getElementById('section-influencedBy').style.display = 'block';
+                influencedByList.innerHTML = m.influencedBy.map(id => {
+                    const source = movements.find(x => x.id === id);
+                    return source ? `<li>${source.name}</li>` : '';
+                }).join('');
+            } else {
+                document.getElementById('section-influencedBy').style.display = 'none';
+            }
+
+            panel.classList.add('open');
+        }
+
+        // Close panel
+        document.getElementById('panel-close').addEventListener('click', () => {
+            document.getElementById('panel').classList.remove('open');
+        });
+
+        // Draw connection lines
+        function drawConnections() {
+            const svg = document.getElementById('connections-svg');
+            const timeline = document.querySelector('.timeline');
+            const timelineRect = timeline.getBoundingClientRect();
+
+            // Set SVG size to match document
+            svg.style.height = document.documentElement.scrollHeight + 'px';
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${document.documentElement.scrollHeight}`);
+
+            // Clear existing
+            svg.innerHTML = '';
+
+            // Get dot positions for each movement
+            const positions = {};
+            document.querySelectorAll('.movement').forEach(el => {
+                const id = el.dataset.id;
+                const dot = el.querySelector('.movement-dot');
+                const rect = dot.getBoundingClientRect();
+                positions[id] = {
+                    x: rect.left + rect.width / 2 + window.scrollX,
+                    y: rect.top + rect.height / 2 + window.scrollY
+                };
+            });
+
+            // Draw lines for each influence relationship
+            movements.forEach(m => {
+                m.influenced.forEach(targetId => {
+                    const source = positions[m.id];
+                    const target = positions[targetId];
+
+                    if (source && target) {
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+
+                        // Calculate control points for curve
+                        const midY = (source.y + target.y) / 2;
+                        const offsetX = 60; // Curve outward to the left
+
+                        const d = `M ${source.x} ${source.y}
+                                   C ${source.x - offsetX} ${source.y + (target.y - source.y) * 0.3},
+                                     ${target.x - offsetX} ${target.y - (target.y - source.y) * 0.3},
+                                     ${target.x} ${target.y}`;
+
+                        path.setAttribute('d', d);
+                        path.setAttribute('class', 'connection-line');
+                        path.dataset.source = m.id;
+                        path.dataset.target = targetId;
+
+                        svg.appendChild(path);
+                    }
+                });
+            });
+        }
+
+        // Highlight connections for active movement
+        let lastActiveIds = new Set();
+        function updateConnectionHighlights() {
+            const activeMovements = document.querySelectorAll('.movement.active');
+            const activeIds = new Set();
+
+            activeMovements.forEach(m => activeIds.add(m.dataset.id));
+
+            // Only update if active set changed
+            if (activeIds.size === lastActiveIds.size &&
+                [...activeIds].every(id => lastActiveIds.has(id))) {
+                return;
+            }
+            lastActiveIds = activeIds;
+
+            document.querySelectorAll('.connection-line').forEach(line => {
+                const isHighlighted = activeIds.has(line.dataset.source) || activeIds.has(line.dataset.target);
+                if (isHighlighted !== line.classList.contains('highlighted')) {
+                    line.classList.toggle('highlighted', isHighlighted);
+                }
+            });
+        }
+
+        // Initialize
+        render();
+        drawConnections();
+        updateActiveMovement();
+        updateConnectionHighlights();
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateActiveMovement();
+                    updateConnectionHighlights();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                drawConnections();
+                updateConnectionHighlights();
+            }, 100);
+        }, { passive: true });
+    </script>
+</body>
+</html>
